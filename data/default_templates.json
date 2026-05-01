@@ -1,0 +1,53 @@
+{
+  "templates": [
+    {
+      "title": "Morgenrutine",
+      "category": "home",
+      "start": "07:00",
+      "end": "07:45",
+      "prep": 0,
+      "location": "Hjemme",
+      "note": "Målet er å komme i gang uten stress. Gjør én ting av gangen.",
+      "checklist": ["Stå opp", "Kle på meg", "Spise frokost", "Pusse tenner", "Pakke sekk"]
+    },
+    {
+      "title": "Skole",
+      "category": "school",
+      "start": "08:15",
+      "end": "14:00",
+      "prep": 10,
+      "location": "Skolen",
+      "note": "Lang aktivitet. Husk pauser og mat.",
+      "checklist": ["Ha med PC/bøker", "Matpakke", "Drikkeflaske"]
+    },
+    {
+      "title": "Lekser i økter",
+      "category": "work",
+      "start": "16:30",
+      "end": "17:10",
+      "prep": 5,
+      "location": "Hjemme",
+      "note": "To korte økter med liten pause. Start med enkleste oppgave.",
+      "checklist": ["Finne frem utstyr", "Velge første oppgave", "Jobbe 20 min", "Kort pause", "Jobbe 15 min"]
+    },
+    {
+      "title": "Skjermfri nedtrapping",
+      "category": "health",
+      "start": "21:15",
+      "end": "21:45",
+      "prep": 0,
+      "location": "Hjemme",
+      "note": "Hjelper kroppen å forstå at dagen snart er slutt.",
+      "checklist": ["Legge mobilen til lading", "Pakke til i morgen", "Pusse tenner", "Lese/rolig aktivitet"]
+    }
+  ],
+  "demoWeek": [
+    {"title":"Morgenrutine","category":"home","start":"07:00","end":"07:45","prep":0,"location":"Hjemme","note":"Rolig start. Følg sjekklisten.","checklist":["Stå opp","Kle på meg","Spise frokost","Pakke sekk"]},
+    {"title":"Skole","category":"school","start":"08:15","end":"14:00","prep":10,"location":"Skolen","note":"Fast del av dagen.","checklist":["PC/bøker","Matpakke","Drikkeflaske"]},
+    {"title":"Transport hjem","category":"travel","start":"14:05","end":"14:35","prep":5,"location":"Buss","note":"Gå til bussen med en gang.","checklist":["Busskort","Sekk","Sjekk buss"]},
+    {"title":"Pause og mat","category":"free","start":"14:45","end":"15:25","prep":0,"location":"Hjemme","note":"Restitusjon før lekser.","checklist":["Spise litt","Drikke vann","10 min ro"]},
+    {"title":"Lekser","category":"work","start":"16:00","end":"16:45","prep":5,"location":"Hjemme","note":"Kort økt. Timer på bordet.","checklist":["Finne oppgave","Sette timer","Krysse av ferdig"]},
+    {"title":"Trening/fritid","category":"health","start":"18:00","end":"19:15","prep":20,"location":"Hall/bane","note":"Husk forberedelsestid.","checklist":["Treningstøy","Drikkeflaske","Sko"]},
+    {"title":"Kveld og pakking","category":"home","start":"21:00","end":"21:30","prep":0,"location":"Hjemme","note":"Gjør morgendagen enklere.","checklist":["Pakke sekk","Legge frem klær","Pusse tenner"]}
+  ]
+}

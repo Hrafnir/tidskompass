@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#27566b" />
+  <title>Tidskompass – tidsforståelse og planlegging</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/icons/time-compass.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="assets/icons/time-compass.svg" alt="" class="brand-icon" />
+        <div>
+          <h1>Tidskompass</h1>
+          <p>Forstå tid. Planlegg dagen. Print planen.</p>
+        </div>
+      </div>
+      <div class="clock-panel" aria-live="polite">
+        <span id="digitalClock" class="digital-clock">--:--</span>
+        <span id="dateLabel" class="date-label"></span>
+      </div>
+    </header>
+
+    <nav class="tabbar" aria-label="Hovedmeny">
+      <button class="tab active" data-tab="today">I dag</button>
+      <button class="tab" data-tab="planner">Planlegger</button>
+      <button class="tab" data-tab="trainer">Trening</button>
+      <button class="tab" data-tab="print">Utskrift</button>
+      <button class="tab" data-tab="settings">Data</button>
+    </nav>
+
+    <main>
+      <section id="today" class="view active-view" aria-labelledby="todayTitle">
+        <div class="section-heading">
+          <div>
+            <h2 id="todayTitle">Dagen min</h2>
+            <p class="muted">En rolig oversikt over hva som skjer nå, neste og senere.</p>
+          </div>
+          <label class="date-picker">Velg dag
+            <input id="todayDate" type="date" />
+          </label>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="card now-card">
+            <div class="card-label">Nå</div>
+            <div class="big-time" id="bigTime">--:--</div>
+            <div class="visual-day" aria-label="Hvor langt dagen har kommet">
+              <div id="visualDayFill" class="visual-day-fill"></div>
+            </div>
+            <p id="visualDayText" class="muted">Dagen vises fra 06:00 til 23:00.</p>
+          </article>
+
+          <article class="card next-card">
+            <div class="card-label">Neste</div>
+            <div id="nextEventCard" class="next-event-card"></div>
+          </article>
+
+          <article class="card timer-card">
+            <div class="card-label">Visuell timer</div>
+            <div class="timer-layout">
+              <div id="timerCircle" class="timer-circle" role="timer" aria-live="polite"><span id="timerText">00:00</span></div>
+              <div class="timer-controls">
+                <label>Minutter
+                  <input id="timerMinutes" type="number" min="1" max="180" value="10" />
+                </label>
+                <div class="button-row">
+                  <button id="startTimer" class="primary">Start</button>
+                  <button id="pauseTimer">Pause</button>
+                  <button id="resetTimer">Nullstill</button>
+                </div>
+                <p class="hint">Bruk timeren til lekser, pauser, rydding eller venting.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <article class="card full-card">
+          <div class="timeline-header">
+            <div>
+              <h3>Tidslinje</h3>
+              <p class="muted">Blokkene viser hvor lenge ting varer. Store blokker tar lang tid. Små blokker går raskt.</p>
+            </div>
+            <div class="legend" id="categoryLegend"></div>
+          </div>
+          <div id="dayTimeline" class="day-timeline" aria-label="Tidslinje for valgt dag"></div>
+        </article>
+
+        <article class="card full-card">
+          <div class="timeline-header">
+            <div>
+              <h3>Sjekkliste for dagen</h3>
+              <p class="muted">Kryss av når noe er gjort. Det gjør tid og fremdrift mer synlig.</p>
+            </div>
+          </div>
+          <div id="dailyChecklist" class="checklist-board"></div>
+        </article>
+      </section>
+
+      <section id="planner" class="view" aria-labelledby="plannerTitle">
+        <div class="section-heading">
+          <div>
+            <h2 id="plannerTitle">Planlegger</h2>
+            <p class="muted">Legg inn avtaler, skole, pauser, lekser, transport og fritid.</p>
+          </div>
+          <button id="addDemoData" class="soft">Legg inn eksempeluke</button>
+        </div>
+
+        <div class="planner-grid">
+          <form id="eventForm" class="card form-card">
+            <h3 id="formTitle">Ny aktivitet</h3>
+            <input type="hidden" id="eventId" />
+            <label>Tittel
+              <input id="eventTitle" required maxlength="80" placeholder="F.eks. skole, lekser, trening" />
+            </label>
+            <div class="two-cols">
+              <label>Dato
+                <input id="eventDate" type="date" required />
+              </label>
+              <label>Kategori
+                <select id="eventCategory"></select>
+              </label>
+            </div>
+            <div class="two-cols">
+              <label>Start
+                <input id="eventStart" type="time" required />
+              </label>
+              <label>Slutt
+                <input id="eventEnd" type="time" required />
+              </label>
+            </div>
+            <div class="two-cols">
+              <label>Forberedelse før start, min.
+                <input id="eventPrep" type="number" min="0" max="240" value="0" />
+              </label>
+              <label>Sted
+                <input id="eventLocation" maxlength="80" placeholder="Valgfritt" />
+              </label>
+            </div>
+            <label>Huskeliste, én ting per linje
+              <textarea id="eventChecklist" rows="4" placeholder="Pakke gymtøy&#10;Finne busskort&#10;Fylle vannflaske"></textarea>
+            </label>
+            <label>Notat
+              <textarea id="eventNote" rows="3" placeholder="Hva må jeg huske? Hva skjer etterpå?"></textarea>
+            </label>
+            <div class="button-row form-actions">
+              <button class="primary" type="submit">Lagre aktivitet</button>
+              <button id="clearForm" type="button">Tøm skjema</button>
+            </div>
+            <p id="formMessage" class="form-message" role="status"></p>
+          </form>
+
+          <div class="card list-card">
+            <div class="timeline-header">
+              <div>
+                <h3>Aktiviteter</h3>
+                <p class="muted">Velg dato eller uke for å se og endre planene.</p>
+              </div>
+              <label class="date-picker compact">Dato
+                <input id="plannerDate" type="date" />
+              </label>
+            </div>
+            <div class="button-row wrap">
+              <button id="showDayList" class="soft active-filter" type="button">Valgt dag</button>
+              <button id="showWeekList" class="soft" type="button">Hele uken</button>
+            </div>
+            <div id="eventList" class="event-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="trainer" class="view" aria-labelledby="trainerTitle">
+        <div class="section-heading">
+          <div>
+            <h2 id="trainerTitle">Tren tidsforståelse</h2>
+            <p class="muted">Korte øvelser som trener varighet, rekkefølge og realistisk planlegging.</p>
+          </div>
+          <button id="newExercise" class="primary">Ny øvelse</button>
+        </div>
+
+        <div class="trainer-grid">
+          <article class="card exercise-card">
+            <div class="card-label">Øvelse</div>
+            <div id="exerciseArea"></div>
+            <div id="exerciseFeedback" class="exercise-feedback" aria-live="polite"></div>
+          </article>
+
+          <article class="card guide-card">
+            <h3>Huske-regler</h3>
+            <ul class="rule-list">
+              <li><strong>Start baklengs:</strong> Når må jeg være ferdig? Hva må skje før det?</li>
+              <li><strong>Legg på buffer:</strong> Hvis noe tar 20 min, planlegg ofte 25–30 min.</li>
+              <li><strong>Synliggjør tid:</strong> Bruk timer, sjekkliste og tydelige start-/sluttider.</li>
+              <li><strong>Én ting først:</strong> Velg første lille handling, ikke hele problemet.</li>
+            </ul>
+            <button id="createFromExercise" class="soft">Lag aktivitet av øvelsesidé</button>
+          </article>
+        </div>
+      </section>
+
+      <section id="print" class="view" aria-labelledby="printTitle">
+        <div class="section-heading">
+          <div>
+            <h2 id="printTitle">Print dags- og ukeplan</h2>
+            <p class="muted">Lag en papirplan med tidslinje, sjekklister og refleksjonsfelt.</p>
+          </div>
+          <label class="date-picker">Dato
+            <input id="printDate" type="date" />
+          </label>
+        </div>
+
+        <div class="print-controls card">
+          <div class="button-row wrap">
+            <button id="printDay" class="primary">Print dagsplan</button>
+            <button id="printWeek" class="primary">Print ukeplan</button>
+            <button id="renderPrintPreview" class="soft">Oppdater forhåndsvisning</button>
+          </div>
+          <p class="hint">Tips: Velg “Lagre som PDF” i utskriftsdialogen hvis planen skal sendes digitalt.</p>
+        </div>
+
+        <div id="printPreview" class="print-preview card"></div>
+      </section>
+
+      <section id="settings" class="view" aria-labelledby="settingsTitle">
+        <div class="section-heading">
+          <div>
+            <h2 id="settingsTitle">Data og GitHub</h2>
+            <p class="muted">Alt lagres lokalt i nettleseren. Ingen konto, ingen server, ingen sporing.</p>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <article class="card">
+            <h3>Backup</h3>
+            <p>Eksporter planen som JSON. Den kan importeres igjen på samme eller en annen enhet.</p>
+            <div class="button-row wrap">
+              <button id="exportData" class="primary">Last ned backup</button>
+              <label class="file-label">Importer backup
+                <input id="importData" type="file" accept="application/json" />
+              </label>
+            </div>
+          </article>
+
+          <article class="card danger-zone">
+            <h3>Nullstill</h3>
+            <p>Sletter lokale planer på denne enheten. Dette kan ikke angres.</p>
+            <button id="resetApp" class="danger">Slett lokale data</button>
+          </article>
+
+          <article class="card">
+            <h3>Om appen</h3>
+            <p>Tidskompass er laget som et pedagogisk støtteverktøy for ungdom som trenger mer synlig og konkret tid. Appen erstatter ikke faglig oppfølging, men kan brukes i hverdagen av ungdom, foresatte og skole.</p>
+            <p class="hint">GitHub Pages: legg filene i et repository og publiser fra hovedmappen.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="printRoot" class="print-root" aria-hidden="true"></div>
+
+  <script src="src/app.js" type="module"></script>
+</body>
+</html>

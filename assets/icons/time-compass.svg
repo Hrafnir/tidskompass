@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Tidskompass ikon">
+  <defs>
+    <linearGradient id="g" x1="18" y1="12" x2="112" y2="118" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e2a84a"/>
+      <stop offset="1" stop-color="#27566b"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="56" fill="#fffaf0" stroke="#27566b" stroke-width="8"/>
+  <circle cx="64" cy="64" r="43" fill="none" stroke="#d9d0bd" stroke-width="5"/>
+  <path d="M64 24v13M64 91v13M24 64h13M91 64h13" stroke="#27566b" stroke-width="7" stroke-linecap="round"/>
+  <path d="M64 64 85 37 73 72 43 91z" fill="url(#g)" stroke="#182a31" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="64" cy="64" r="7" fill="#182a31"/>
+</svg>

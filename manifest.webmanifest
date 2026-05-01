@@ -1,0 +1,16 @@
+{
+  "name": "Tidskompass",
+  "short_name": "Tidskompass",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f1e8",
+  "theme_color": "#27566b",
+  "icons": [
+    {
+      "src": "assets/icons/time-compass.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
